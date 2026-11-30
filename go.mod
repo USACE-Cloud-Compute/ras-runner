@@ -4,14 +4,14 @@ go 1.24
 
 //replace github.com/usace/hdf5utils => /workspaces/hdf5utils
 
-//replace github.com/usace-cloud-compute/cc-go-sdk => /workspaces/cc-go-sdk
+replace github.com/usace-cloud-compute/cc-go-sdk => /workspaces/cc-go-sdk
 
 require (
 	github.com/usace-cloud-compute/cc-go-sdk v0.0.0-20261123142719-ca5d3579d23d
 	github.com/usace-cloud-compute/go-hdf5 v0.0.0-20261118183623-c59d15dfc32d
 )
 
-require github.com/usace-cloud-compute/filesapi v0.0.0-20261019130306-86cdead80864
+require github.com/usace-cloud-compute/filesapi v0.0.0-20261130161313-bfc7b3fffd15
 
 require (
 	github.com/aws/aws-sdk-go-v2 v1.41.1 // indirect

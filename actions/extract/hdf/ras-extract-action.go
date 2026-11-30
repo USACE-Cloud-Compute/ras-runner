@@ -160,7 +160,7 @@ func (a *RasExtractAction) Run() error {
 		return nil
 	} else {
 		//refer to ras-extractor-writers for the writerAccumulator
-		json, err := json.Marshal(&writerAccumulator)
+		json, err := json.Marshal(&writerAccumulator.Data)
 		if err != nil {
 			return err
 		}
