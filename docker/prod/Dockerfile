@@ -20,11 +20,18 @@ RUN mkdir -p /ras/libs &&\
     unzip ${RAS_ARCHIVE} &&\
     mv /${RAS_VERSION}_${RAS_DEPLOYMENT}/libs /ras &&\
     mv /${RAS_VERSION}_${RAS_DEPLOYMENT}/bin /ras &&\
-    chmod -R +x /ras/* 
+    chmod -R +x /ras/* &&\ 
+    wget https://go.dev/dl/go${GOVERSION}.${GOBINARCH}.tar.gz -P / &&\
+    tar -xvzf go${GOVERSION}.${GOBINARCH}.tar.gz -C / &&\
+    mkdir -p src/ras-runner
 
 COPY ./ /src/ras-runner
 
-RUN mv /src/ras-runner/runScripts/${RAS_VERSION}/* /src/ras-runner 
+RUN mv /src/ras-runner/docker/run-scripts/${RAS_VERSION}/* /src/ras-runner 
+
+RUN cd /src/ras-runner &&\
+    go mod tidy &&\
+    go build 
 
 FROM rockylinux:8 as prod
 
@@ -35,7 +42,7 @@ ENV PATH=/ras/bin:/ras:$PATH
 RUN mkdir -p /sim/model
 
 #Core libraries
-#COPY --from=builder /usr/local /usr/local
+COPY --from=builder /usr/local /usr/local
 #RAS Binaries
 COPY --from=builder /ras /ras
 #cc-ras-runner binary

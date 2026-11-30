@@ -1,4 +1,4 @@
-FROM ras-hdf5-base
+FROM ghcr.io/usace-cloud-compute/cc-hdf5-ras-base:v2.2.0
 
 ENV GOROOT=/go
 ENV GOPATH=/src/go
