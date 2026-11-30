@@ -5,7 +5,9 @@ Working handoffs for implementation agents and developers, split by lifetime:
 - **`test/`** — durable test plans. One file per `_test.go`, each self-contained
   (fixtures, assertions, setup, API refs) so a single agent can write one test
   without ingesting the rest of the codebase. Plus `test/GENERAL.md`, the shared
-  cross-cutting context every test plan assumes.
+  cross-cutting context every test plan assumes, and `test/GUIDELINES.md`, the
+  planner's authoring guide (the procedure + Definition of Done for writing a
+  plan to the `column-to-bc.md` standard).
 - **`impl/`** — ephemeral implementation / requirements plans. One file per
   feature, refactor, or API change. Archived (not deleted) when the work merges.
   See `impl/README.md` for the conventions.
@@ -17,8 +19,11 @@ Working handoffs for implementation agents and developers, split by lifetime:
 
 ### Test plans (`test/`)
 
-`test/GENERAL.md` is the shared context every plan assumes. Each per-test file is
-named for the `_test.go` it produces and holds that test's spec.
+`test/GENERAL.md` is the shared context every plan assumes.
+`test/GUIDELINES.md` is the planner's authoring guide (procedure + Definition of
+Done) for producing a new per-test plan. `column-to-bc.md` is the worked example
+both point at. Each per-test file is named for the `_test.go` it produces and
+holds that test's spec.
 
 **`ras/` (core RAS file parsing):**
 

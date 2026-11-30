@@ -26,27 +26,7 @@ const (
 		"2D: Lewisville BCLine: ray-roberts_to_lewisville_1"
 )
 
-// copyFile copies a local file. Used to stage fixtures into temp dirs.
-func copyFile(t *testing.T, src, dest string) {
-	t.Helper()
-	b, err := os.ReadFile(src)
-	if err != nil {
-		t.Fatalf("read %s: %v", src, err)
-	}
-	if err := os.WriteFile(dest, b, 0644); err != nil {
-		t.Fatalf("write %s: %v", dest, err)
-	}
-}
 
-// requireFixture skips the test if the named fixture is not present under c2bDir.
-func requireFixture(t *testing.T, name string) string {
-	t.Helper()
-	p := filepath.Join(c2bDir, name)
-	if _, err := os.Stat(p); err != nil {
-		t.Skipf("fixture %s not found: %v", name, err)
-	}
-	return p
-}
 
 // openSrc opens the src.hdf fixture and returns the Flow (f32, 841x6) and
 // Time (f64, 841) datasets plus the underlying file. Caller closes all three.
@@ -134,7 +114,7 @@ func near(a, b float64, relTol float64) bool {
 // preserved, and the result must differ from both the original dest col1 and
 // from Flow column 6 (index 5) to guard against an off-by-one.
 func TestMigrateColumnData_TimeMatched(t *testing.T) {
-	src := requireFixture(t, "src.hdf")
+	src := requireFixture(t, c2bDir, "src.hdf")
 	absSrc, err := filepath.Abs(src)
 	if err != nil {
 		t.Fatalf("abs src: %v", err)

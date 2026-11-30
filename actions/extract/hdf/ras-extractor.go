@@ -123,8 +123,6 @@ type RasExtractInput struct {
 	WriteBlockName string
 	// Accumulate indicates whether to accumulate results rather than write immediately
 	Accumulate bool
-	// datasetNames is private field to hold group names during extraction
-	datasetNames []string
 }
 
 // WriteRasDataInput defines the configuration for writing extracted data
@@ -144,12 +142,12 @@ type WriteRasDataInput[T RasExtractDataTypes] struct {
 }
 
 // getWriter returns a writer instance based on the specified writer type
-func getWriter[T RasExtractDataTypes](writertype RasExtractWriterType, writeBlockName string, datasetnum int) (RasDataExtractWriter[T], error) {
+func getWriter[T RasExtractDataTypes](writertype RasExtractWriterType, writeBlockName string) (RasDataExtractWriter[T], error) {
 	switch writertype {
 	case ConsoleWriter:
 		return &ConsoleRasExtractWriter[T]{}, nil
 	case JsonWriter:
-		return NewJsonRasExtractWriter[T](writeBlockName, datasetnum)
+		return NewJsonRasExtractWriter[T](writeBlockName)
 	default:
 		return nil, fmt.Errorf("invalid writer type: %s", writertype)
 	}
@@ -168,7 +166,6 @@ func DataExtract[T RasExtractDataTypes](input RasExtractInput, filepath string) 
 	var datasets []string
 	if input.GroupPath != "" {
 		datasetNames, err := extractor.GroupMembers(input.GroupPath)
-		input.datasetNames = datasetNames
 		if err != nil {
 			return fmt.Errorf("unable to read hdf5 group objects: %s", err)
 		}
@@ -203,9 +200,9 @@ func DataExtract[T RasExtractDataTypes](input RasExtractInput, filepath string) 
 	}
 
 	extractErr := extractErrors{}
-	for i, dataset := range datasets {
+	for _, dataset := range datasets {
 		input.DataPath = dataset
-		err := extractor.RunExtract(i, input)
+		err := extractor.RunExtract(input)
 		if err != nil {
 			extractErr.Add(err)
 			slog.Error("failed to extract dataset", "dataset", dataset, "error", err)
@@ -263,7 +260,7 @@ func flattenArray[T any](input [][]T, index int) []T {
 }
 
 // RunExtract executes the extraction process for a single dataset or group
-func (rer *RasExtractor[T]) RunExtract(datasetnum int, input RasExtractInput) error {
+func (rer *RasExtractor[T]) RunExtract(input RasExtractInput) error {
 
 	err := rer.columnNamesPreprocessor(&input)
 	if err != nil {
@@ -275,19 +272,16 @@ func (rer *RasExtractor[T]) RunExtract(datasetnum int, input RasExtractInput) er
 	if err != nil {
 		return err
 	}
-	writer, err := getWriter[T](input.WriterType, input.WriteBlockName, datasetnum)
+	writer, err := getWriter[T](input.WriterType, input.WriteBlockName)
 	if err != nil {
 		return err
 	}
 
 	//set the output name to the dataset path.  later will we extract the path base for naming the dataset block
 	outputName := input.DataPath
-	datasetName := ""
-	if len(input.datasetNames) > 0 {
-		datasetName = input.datasetNames[datasetnum]
-	} else {
-		datasetName = path.Base(input.DataPath)
-	}
+	// datasetName is the base name of the dataset, derived from the current
+	// DataPath (which is always set to the correct full path by the caller).
+	datasetName := path.Base(input.DataPath)
 
 	writer.Write(WriteRasDataInput[T]{
 		Data:         out,

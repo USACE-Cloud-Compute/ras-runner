@@ -4,6 +4,11 @@ This file is the **shared, cross-cutting context** that every per-test plan
 assumes. An implementation agent for a single test reads **this file plus exactly
 one** `docs/plans/test/<name>.md` — nothing else is required.
 
+> **Authoring a new per-test plan?** Read `docs/plans/test/GUIDELINES.md` first.
+> It is the planner's procedure (decompose logic/adapter, classify SDK APIs,
+> enumerate fixtures, write the verification matrix + appendix) and the
+> Definition of Done a plan must meet. `column-to-bc.md` is the worked example.
+
 The per-test files live in this directory (`docs/plans/test/`), one file per
 `_test.go`. Each is written to be self-contained: it names the fixtures, the
 assertions, the setup, and any API references the agent needs, so the agent does

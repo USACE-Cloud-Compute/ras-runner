@@ -1,0 +1,34 @@
+{
+  "stores": [
+    {
+      "name": "store",
+      "store_type": "FS",
+      "profile": "",
+      "params": {
+        "root": "/testing"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "remote_out",
+      "store_name": "store",
+      "paths": {
+        "default": "out.p04.tmp.hdf"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "type": "create-ras-tmp",
+      "description": "create ras tmp",
+      "name": "create-ras-tmp",
+      "attributes": {
+        "src": "src.hdf",
+        "local_dest": "out.p04.tmp.hdf",
+        "save_to_remote": "true",
+        "remote_dest": "remote_out"
+      }
+    }
+  ]
+}

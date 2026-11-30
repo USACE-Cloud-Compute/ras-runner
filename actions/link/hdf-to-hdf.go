@@ -131,7 +131,7 @@ func CopyHdf5Dataset(src string, srcdataset string, dest string, destdataset str
 			index++
 		}
 	}
-	err = writer.Write(data)
+	err = writer.Write(&data)
 	if err != nil {
 		return err
 	}

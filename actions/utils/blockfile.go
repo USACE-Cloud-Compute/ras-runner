@@ -1,5 +1,7 @@
 package utils
 
+//@TODO Decomission this file
+
 import (
 	"encoding/json"
 	"io"

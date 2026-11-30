@@ -1,0 +1,44 @@
+{
+    "stores": [
+      {
+        "name": "FFRD",
+        "id": "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
+        "store_type": "FS",
+        "profile": "",
+        "params": {
+          "root": "hdf5-to-hdf5"
+        }
+      }
+    ],
+    "actions": [
+      {
+        "type": "link",
+        "description": "copy hdf data from file to file",
+        "name": "hdf-to-hdf",
+        "inputs": [
+          {
+            "name": "src",
+            "paths": {
+              "hdf": "src.hdf"
+            },
+            "data_paths": {
+              "coastal_boundary": "Results/Unsteady/Output/Output Blocks/DSS Hydrograph Output/Unsteady Time Series/2D Flow Areas/ray-roberts/Reference Lines/Flow"
+            },
+            "store_name": "FFRD"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "dest",
+            "paths": {
+              "hdf": "dest.hdf"
+            },
+            "data_paths": {
+              "coastal_boundary": "Results/Unsteady/Output/Output Blocks/DSS Hydrograph Output/Unsteady Time Series/2D Flow Areas/ray-roberts/Reference Lines/Flow"
+            },
+            "store_name": "FFRD"
+          }
+        ]
+      }
+    ]
+  }

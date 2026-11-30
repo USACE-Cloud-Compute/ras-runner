@@ -58,7 +58,7 @@ type RasExtractorOutputBlock[T RasExtractDataTypes] struct {
 	RasExtractData RasExtractData[T] `json:"-"`
 }
 
-func NewJsonRasExtractWriter[T RasExtractDataTypes](blockName string, datasetnum int) (RasDataExtractWriter[T], error) {
+func NewJsonRasExtractWriter[T RasExtractDataTypes](blockName string) (RasDataExtractWriter[T], error) {
 	writer := JsonRasExtractWriter[T]{blockName: blockName}
 	return &writer, nil
 }

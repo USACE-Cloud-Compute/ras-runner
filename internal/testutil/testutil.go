@@ -12,7 +12,7 @@ func TestDataDir() string {
 	if v := os.Getenv("RAS_RUNNER_TEST_DATA"); v != "" {
 		return v
 	}
-	return "./testData"
+	return "./testdata"
 }
 
 // FixturePath returns an absolute path to a fixture under the test data root.
