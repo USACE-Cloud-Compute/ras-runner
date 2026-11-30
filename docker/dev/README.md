@@ -1,0 +1,1 @@
+This folder contains the dockerfile used for software development, specifically the vscode .devcontainer configuration.
