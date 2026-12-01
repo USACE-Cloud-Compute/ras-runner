@@ -11,3 +11,5 @@ main
 Muncie.zip
 INSTRUCTIONS
 .env
+dist/
+test-output.log

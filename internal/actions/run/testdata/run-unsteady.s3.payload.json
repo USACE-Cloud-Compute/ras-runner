@@ -1,0 +1,53 @@
+{
+    "attributes": {
+        "geom": "04",
+        "modelPrefix": "Muncie",
+        "plan": "04"
+    },
+    "stores": [
+        {
+            "name": "FFRD",
+            "store_type": "S3",
+            "profile": "FFRD",
+            "params": {
+                "root": "/Muncie"
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "name": "model-files",
+            "paths": {
+                "bfile": "{ATTR::modelPrefix}.b04",
+                "cfile": "{ATTR::modelPrefix}.c02",
+                "gfile": "{ATTR::modelPrefix}.g{ATTR::geom}.hdf",
+                "tmpfile": "tmp/{ATTR::modelPrefix}.p{ATTR::plan}.tmp.hdf",
+                "xfile": "{ATTR::modelPrefix}.x04"
+            },
+            "store_name": "FFRD"
+        }
+    ],
+    "outputs": [
+        {
+            "name": "{ATTR::modelPrefix}.p{ATTR::plan}.tmp.hdf",
+            "paths": {
+                "output": "output/{ATTR::modelPrefix}_output.p{ATTR::plan}.hdf"
+            },
+            "store_name": "FFRD"
+        },
+        {
+            "name": "rasoutput",
+            "paths": {
+                "log": "output/rasoutput.log"
+            },
+            "store_name": "FFRD"
+        }
+    ],
+    "actions": [
+        {
+            "type": "unsteady-simulation",
+            "description": "Muncie Demo",
+            "name": "unsteady-simulation"
+        }
+    ]
+}
