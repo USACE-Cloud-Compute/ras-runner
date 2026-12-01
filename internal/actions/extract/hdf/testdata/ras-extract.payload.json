@@ -1,0 +1,52 @@
+{
+    "attributes": {
+        "modelPrefix": "Duwamish_17110013",
+        "plan": "01"
+    },
+    "stores": [
+        {
+            "name": "data",
+            "store_type": "FS",
+            "profile": "FFRD",
+            "params": {
+                "root": "/tmp/ras-runner-test-store"
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "name": "model-results",
+            "store_name": "data",
+            "paths": {
+                "hdf": "Duwamish_17110013.p01.hdf"
+            }
+        }
+    ],
+    "outputs": [
+        {
+            "name": "extract",
+            "store_name": "data",
+            "paths": {
+                "extract": "extract/boundary-condition-peak.json"
+            }
+        }
+    ],
+    "actions": [
+        {
+            "name": "ras-extract",
+            "type": "ras-extract",
+            "description": "extract boundary condition peak data (max) from the Duwamish results file",
+            "attributes": {
+                "block-name": "bcline_peak",
+                "grouppath": "/Results/Unsteady/Output/Output Blocks/Base Output/Unsteady Time Series/Boundary Conditions",
+                "exclude": "Flow per Face|Stage per Face|Flow per Cell",
+                "colnames": ["stage", "flow"],
+                "postprocess": ["max"],
+                "datatype": "float32",
+                "writesummary": true,
+                "outputformat": "json",
+                "outputDataSource": "extract"
+            }
+        }
+    ]
+}

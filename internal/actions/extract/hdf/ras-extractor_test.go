@@ -28,8 +28,8 @@ const (
 	summaryGroup = "/Results/Unsteady/Summary"
 
 	// payloadPath is the cc.Payload fixture for the ras-extract action,
-	// repo-relative to this package dir (actions/extract/hdf).
-	payloadPath = "../../../testData/actions/extract/ras-extract/payload"
+	// relative to this package dir (actions/extract/hdf).
+	payloadPath = "testdata/ras-extract.payload.json"
 )
 
 // duwamishPath returns the fixture path to the Duwamish results extract and
