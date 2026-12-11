@@ -9,6 +9,7 @@ import (
 	"os"
 	"ras-runner/internal/actions/utils"
 	"reflect"
+	"strings"
 
 	"github.com/usace-cloud-compute/go-hdf5"
 	"github.com/usace-cloud-compute/go-hdf5/util"
@@ -288,13 +289,52 @@ func getattr(ds *hdf5.Dataset, attrname string, dest any) error {
 	}
 }
 
+// get2dStringArrayAttr reads a 2-D fixed-length string attribute into a
+// [][]string matrix (rows x cols), trimming the space/NUL padding on each cell.
+//
+// It uses Attribute.Read with a pre-allocated flat []string buffer rather than
+// the deprecated Attribute.ReadFixedStringArray, which allocates buffer space
+// for only one element and panics (then corrupts the heap on the deferred
+// dataspace close) for multi-element attributes.
 func get2dStringArrayAttr(ds *hdf5.Dataset, attrname string) ([][]string, error) {
 	attr, err := ds.OpenAttribute(attrname)
 	if err != nil {
 		return nil, err
 	}
 	defer attr.Close()
-	return attr.ReadFixedStringArray()
+
+	sp := attr.Space()
+	if sp == nil || !sp.IsSimple() {
+		return nil, fmt.Errorf("hdf5: attribute %q does not have a simple dataspace", attrname)
+	}
+	dims, _, err := sp.SimpleExtentDims()
+	if err != nil {
+		return nil, err
+	}
+	if len(dims) != 2 {
+		return nil, fmt.Errorf("hdf5: attribute %q is %d-dimensional, want 2", attrname, len(dims))
+	}
+	rows, cols := int(dims[0]), int(dims[1])
+	n := rows * cols
+	if n == 0 {
+		return nil, nil
+	}
+
+	// Read the full extent into a flat buffer (the binding requires the
+	// slice to be pre-allocated with exactly n elements), then reshape.
+	flat := make([]string, n)
+	if err := attr.Read(&flat, nil); err != nil {
+		return nil, err
+	}
+	matrix := make([][]string, rows)
+	for i := 0; i < rows; i++ {
+		row := make([]string, cols)
+		for j := 0; j < cols; j++ {
+			row[j] = strings.TrimSpace(flat[i*cols+j])
+		}
+		matrix[i] = row
+	}
+	return matrix, nil
 }
 
 /////////////////////////////////////////////////////////////////
