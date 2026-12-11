@@ -15,7 +15,7 @@ help:
 
 build: ## Compile the ras-runner binary into ./dist
 	@mkdir -p dist
-	CGO_ENABLED=1 go build -trimpath -ldflags "$(LDFLAGS)" -o dist/$(BINARY) ./cmd/$(BINARY)
+	CGO_ENABLED=1 go build -trimpath -ldflags "$(LDFLAGS)" -X main.commit=$(COMMIT) -X main.date=$(DATE) -o dist/$(BINARY) ./cmd/$(BINARY)
 
 test: ## Run all Go tests (clean PASS/FAIL summary; full verbose log in $(TEST_LOG))
 	CGO_ENABLED=1 go test -v ./... 2>&1 | tee $(TEST_LOG) | grep -E "$(TEST_FILTER)"

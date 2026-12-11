@@ -1,4 +1,5 @@
-FROM ghcr.io/usace-cloud-compute/cc-hdf5-ras-base:v2.2.0 as builder
+#FROM ghcr.io/usace-cloud-compute/cc-hdf5-ras-base:v2.2.0 as builder
+FROM ras-hdf5-base:latest as builder
 
 ENV GOROOT=/go
 ENV GOPATH=/src/go
@@ -31,7 +32,7 @@ RUN mv /src/ras-runner/docker/run-scripts/${RAS_VERSION}/* /src/ras-runner
 
 RUN cd /src/ras-runner &&\
     go mod tidy &&\
-    go build 
+    make build 
 
 FROM rockylinux:8 as prod
 
@@ -46,7 +47,7 @@ COPY --from=builder /usr/local /usr/local
 #RAS Binaries
 COPY --from=builder /ras /ras
 #cc-ras-runner binary
-COPY --from=builder /src/ras-runner/ras-runner /ras/ras-runner
+COPY --from=builder /src/ras-runner/dist/ras-runner /ras/ras-runner
 #geom preproc script
 COPY --from=builder /src/ras-runner/run-geom-preproc.sh /ras/
 #model run script

@@ -12,8 +12,15 @@ import (
 	"github.com/usace-cloud-compute/cc-go-sdk"
 )
 
+const (
+	version string = "1.00"
+	commit  string = ""
+	date    string = ""
+)
+
 func main() {
 	actions.InitLogger()
+	log.Printf("HEC RAS-Runner Plugin: v%s %s %s", version, commit, date)
 	pm, err := cc.InitPluginManager()
 	if err != nil {
 		log.Fatalf("unable to initialize the CC plugin manager: %s\n", err)
