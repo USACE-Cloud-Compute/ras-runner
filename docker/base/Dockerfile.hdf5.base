@@ -1,4 +1,4 @@
-FROM rockylinux:8
+FROM --platform=linux/amd64 rockylinux:8
 
 ENV TZ=America/New_York
 ENV CGO_LDFLAGS="-L/hdf/lib"

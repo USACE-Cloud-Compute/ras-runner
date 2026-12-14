@@ -2,6 +2,7 @@ package main
 
 import (
 	"log"
+	"log/slog"
 	_ "ras-runner/internal/actions/extract/hdf"
 	_ "ras-runner/internal/actions/link"
 	_ "ras-runner/internal/actions/run"
@@ -12,15 +13,14 @@ import (
 	"github.com/usace-cloud-compute/cc-go-sdk"
 )
 
-const (
-	version string = "1.00"
-	commit  string = ""
-	date    string = ""
-)
+var version string = ""
+var commit string = ""
+var builddate string = ""
+var rasengine string = ""
 
 func main() {
 	actions.InitLogger()
-	log.Printf("HEC RAS-Runner Plugin: v%s %s %s", version, commit, date)
+	slog.Info("HEC RAS-Runner", "plugin", "hec-ras-runner", "version", version, "ras-engine", rasengine, "build", commit, "date", builddate)
 	pm, err := cc.InitPluginManager()
 	if err != nil {
 		log.Fatalf("unable to initialize the CC plugin manager: %s\n", err)

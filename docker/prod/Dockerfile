@@ -1,5 +1,6 @@
-#FROM ghcr.io/usace-cloud-compute/cc-hdf5-ras-base:v2.2.0 as builder
-FROM ras-hdf5-base:latest as builder
+FROM --platform=linux/amd64 ghcr.io/usace-cloud-compute/cc-hdf5-ras-base:v2.2.0 as builder
+
+#FROM ras-hdf5-base:latest as builder
 
 ENV GOROOT=/go
 ENV GOPATH=/src/go
@@ -34,7 +35,7 @@ RUN cd /src/ras-runner &&\
     go mod tidy &&\
     make build 
 
-FROM rockylinux:8 as prod
+FROM --platform=linux/amd64 rockylinux:8 as prod
 
 ENV RAS_LIB_PATH=/ras/libs:/ras/libs/mkl:/ras/libs/rhel_8
 ENV LD_LIBRARY_PATH=$RAS_LIB_PATH:/usr/local/lib64:/usr/local/lib
