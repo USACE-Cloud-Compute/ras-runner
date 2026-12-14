@@ -1,10 +1,9 @@
 # cc-ras-runner
 
 The cc-ras-runner is a cloud compute plugin for running HEC RAS models in a cloud batch processing environment. The plugin currently supports the following RAS Versions:
-  - 6.3.1
   - 6.4.1
-  - 6.5.0
   - 6.6.0
+  - 7.0.2
 
 Both steady state and unsteady models are supported. In addition to running models, the plugin has a number of actions that break down into the following categories:
 
